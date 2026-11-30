@@ -61,7 +61,7 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@slicemachine/adapter-next": "0.3.100",
     "@tailwindcss/postcss": "^4.3.5",
@@ -69,8 +69,8 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
-    "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "^4.1.11",
     "@vitest/ui": "^4.1.11",
@@ -79,7 +79,7 @@
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "pg": "8.23.1",
-    "postcss": "8.5.33",
+    "postcss": "8.5.34",
     "slice-machine-ui": "2.21.6",
     "tailwindcss": "^4.3.3",
     "typescript": "6.0.3",
@@ -87,7 +87,7 @@
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
   "resolutions": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
