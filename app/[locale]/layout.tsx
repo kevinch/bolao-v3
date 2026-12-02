@@ -186,6 +186,9 @@ export default async function LocaleLayout({
                 <Analytics />
                 <SpeedInsights />
               </div>
+              {pushAlertTestUserId ? (
+                <PushAlertPilot testUserId={pushAlertTestUserId} />
+              ) : null}
             </NextIntlClientProvider>
           </ClerkThemeProvider>
         </ThemeProvider>
@@ -194,9 +197,6 @@ export default async function LocaleLayout({
           data-website-id={process.env.NEXT_PUBLIC_UMAMI_ID}
           strategy="lazyOnload"
         />
-        {pushAlertTestUserId ? (
-          <PushAlertPilot testUserId={pushAlertTestUserId} />
-        ) : null}
       </body>
     </html>
   )
