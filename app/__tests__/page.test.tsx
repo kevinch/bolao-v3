@@ -1,6 +1,6 @@
 import { render, screen, cleanup } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import Home from "../page"
+import Home from "@/app/[locale]/page"
 
 vi.mock("@/app/ui/home/signedInHome", () => ({
   default: () => <><section data-testid="personal-previews" /><div data-testid="boloes-list">BoloesList Component</div></>,

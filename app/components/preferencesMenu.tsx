@@ -2,7 +2,7 @@
 
 import { useTransition } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/i18n/navigation"
 import { useTheme } from "next-themes"
 import {
   GlobeIcon,

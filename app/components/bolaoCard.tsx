@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/i18n/navigation"
 import ScrollLink from "@/app/ui/bolao/scrollLink"
 import { useTranslations } from "next-intl"
 import { format } from "date-fns"

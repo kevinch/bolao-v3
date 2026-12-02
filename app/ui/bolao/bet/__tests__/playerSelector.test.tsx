@@ -9,9 +9,13 @@ const mockUsePathname = vi.fn()
 const mockUseSearchParams = vi.fn()
 
 vi.mock("next/navigation", () => ({
+  useSearchParams: () => mockUseSearchParams(),
+}))
+
+// Component uses locale-aware navigation for pathname + router.
+vi.mock("@/i18n/navigation", () => ({
   usePathname: () => mockUsePathname(),
   useRouter: () => ({ push: mockPush }),
-  useSearchParams: () => mockUseSearchParams(),
 }))
 
 vi.mock("next-intl", () => ({

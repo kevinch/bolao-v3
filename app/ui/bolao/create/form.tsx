@@ -22,7 +22,7 @@ import Spinner from "@/app/components/spinner"
 import { Bolao, League } from "@/app/lib/definitions"
 import type { PreviewMatch } from "@/app/lib/homeMatches"
 import { useToast } from "@/hooks/use-toast"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useState } from "react"
 
 type FormProps = {

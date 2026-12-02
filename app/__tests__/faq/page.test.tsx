@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi } from "vitest"
-import Faq, { generateMetadata } from "@/app/faq/page"
+import Faq, { generateMetadata } from "@/app/[locale]/faq/page"
 
 vi.mock("@/app/components/pageTitle", () => ({
   default: ({
@@ -19,13 +19,18 @@ vi.mock("@/app/components/pageTitle", () => ({
 describe("Faq page", () => {
   describe("generateMetadata", () => {
     it("returns FAQ metadata with canonical URL", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ locale: "en" }),
+      })
 
       expect(metadata.title).toBe("FAQ — Creating a free bolão")
       expect(metadata.description).toBe(
         "Answers to common questions about Bolão.io: what a bolão is, how to create a free soccer betting pool with friends, how scoring works and which competitions are covered."
       )
-      expect(metadata.alternates).toEqual({ canonical: "/faq" })
+      expect(metadata.alternates).toEqual({
+        canonical: "/en/faq",
+        languages: { en: "/en/faq", "pt-br": "/pt-br/faq" },
+      })
     })
   })
 

@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from "vitest"
 import { renderToString } from "react-dom/server"
-import { getLocale } from "next-intl/server"
-import RootLayout, { generateMetadata } from "../layout"
+import RootLayout, { generateMetadata } from "@/app/[locale]/layout"
 import { SITE_DESCRIPTIONS } from "@/app/lib/siteConfig"
 
 // Mock Clerk
@@ -65,7 +64,7 @@ vi.mock("../globals.css", () => ({}))
 describe("RootLayout", () => {
   describe("Metadata", () => {
     it("should export a title with default and template", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
       const defaultTitle =
         typeof metadata.title === "object" && metadata.title !== null
           ? ((metadata.title as { default?: string }).default ?? "")
@@ -78,14 +77,14 @@ describe("RootLayout", () => {
     })
 
     it("should have both title and description defined", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
 
       expect(metadata).toHaveProperty("title")
       expect(metadata).toHaveProperty("description")
     })
 
     it("should set metadataBase to the production domain", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
       const metadataBase = metadata.metadataBase
       const href =
         metadataBase instanceof URL ? metadataBase.href : metadataBase
@@ -93,7 +92,7 @@ describe("RootLayout", () => {
     })
 
     it("should define Open Graph and Twitter cards", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
 
       expect(metadata.openGraph).toBeDefined()
       expect(metadata.openGraph?.siteName).toBe("Bolão.io")
@@ -101,9 +100,9 @@ describe("RootLayout", () => {
     })
 
     it("should localize descriptions and Open Graph locale", async () => {
-      vi.mocked(getLocale).mockResolvedValueOnce("pt-br")
-
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ locale: "pt-br" }),
+      })
 
       expect(metadata.description).toBe(SITE_DESCRIPTIONS["pt-br"])
       expect(metadata.openGraph?.description).toBe(SITE_DESCRIPTIONS["pt-br"])
@@ -112,7 +111,7 @@ describe("RootLayout", () => {
     })
 
     it("should have SEO-friendly title length", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
       const defaultTitle =
         typeof metadata.title === "object" && metadata.title !== null
           ? ((metadata.title as { default?: string }).default ?? "")
@@ -124,7 +123,7 @@ describe("RootLayout", () => {
     })
 
     it("should have SEO-friendly description length", async () => {
-      const metadata = await generateMetadata()
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale: "en" }) })
 
       // Description should ideally be between 50 and 160 characters for SEO
       const descLength = metadata.description?.toString().length || 0
@@ -180,13 +179,13 @@ describe("RootLayout", () => {
 
   describe("Module Structure", () => {
     it("should export default RootLayout function", async () => {
-      const RootLayout = (await import("../layout")).default
+      const RootLayout = (await import("@/app/[locale]/layout")).default
       expect(RootLayout).toBeDefined()
       expect(typeof RootLayout).toBe("function")
     })
 
     it("should export generateMetadata function", async () => {
-      const { generateMetadata } = await import("../layout")
+      const { generateMetadata } = await import("@/app/[locale]/layout")
       expect(generateMetadata).toBeDefined()
       expect(typeof generateMetadata).toBe("function")
     })
@@ -208,7 +207,7 @@ describe("RootLayout", () => {
 
   describe("Type Safety", () => {
     it("should define children prop as ReactNode", async () => {
-      const RootLayout = (await import("../layout")).default
+      const RootLayout = (await import("@/app/[locale]/layout")).default
 
       // Function should accept children prop
       expect(RootLayout).toBeDefined()
@@ -219,6 +218,7 @@ describe("RootLayout", () => {
     it("should render children and all required components", async () => {
       const Layout = await RootLayout({
         children: <div data-testid="child-content">Child Content</div>,
+        params: Promise.resolve({ locale: "en" }),
       })
       const html = renderToString(Layout)
 
