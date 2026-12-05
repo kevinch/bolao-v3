@@ -69,14 +69,16 @@ Soccer data barely moves except while matches are being played. The cache should
 reflect that: cache the slow-moving **schedule/reference** data for a long time,
 and only use short TTLs for **live match data** during active games.
 
-**Why a flat 5-minute TTL is wrong — the per-minute rate limit.** api-football
-enforces a **per-minute** request cap that is *separate* from the daily budget
-the dashboard shows (so "way under daily usage" can still get throttled). When
-over the minute cap, it returns **HTTP 200 with `{"errors":{"rateLimit":...}}`**,
-which our `footballRequest` treats as an invalid response. The signed-out home
-fans out across all 17 leagues (≈2 requests each ≈ 34 requests per cold load,
-already throttled to 3 concurrent in `controllerHome.mapWithConcurrency`). At a
-flat 300s TTL that whole fan-out re-fires every 5 minutes; because rate-limited
+**Why a flat 5-minute TTL is wrong — the per-minute rate limit.** The Pro plan
+has two limits: **7,500 requests/day AND 300 requests/minute**. The dashboard
+shows daily usage, so you can be far under the daily budget yet still blow the
+**300/min** cap in a burst. When over the minute cap, api-football returns
+**HTTP 200 with `{"errors":{"rateLimit":...}}`**, which our `footballRequest`
+treats as an invalid response. The signed-out home fans out across all 17
+leagues (≈2 requests each ≈ 34 requests per cold load, already throttled to 3
+concurrent in `controllerHome.mapWithConcurrency`). At a flat 300s TTL that
+whole fan-out re-fires every 5 minutes; a few near-simultaneous cold loads then
+clear 300/min easily. Because rate-limited
 responses are deliberately **not cached** (correct — don't cache bad data), a
 throttled window keeps re-firing on every load and sustains itself. Longer TTLs
 fix this at the root: once warm, repeat loads make **zero** API calls, so the
