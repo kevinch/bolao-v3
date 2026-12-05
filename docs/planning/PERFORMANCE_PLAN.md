@@ -63,21 +63,50 @@ Performance analysis revealed aggressive no-caching configuration causing every 
 **Impact**: Pages cached but auto-refresh every 5-10 minutes
 **Note**: Authenticated pages with user-specific data have limited ISR benefit; focus on caching underlying API calls (Step 4) instead
 
-#### Step 4: Cache External API Calls
+#### Step 4: Cache External API Calls (game-aware TTLs)
 
-**File**: `app/lib/data.ts` (line ~177)
-**Functions**: `fetchLeague()`, `fetchRounds()`, `fetchFixtures()`, `fetchStandings()`
+Soccer data barely moves except while matches are being played. The cache should
+reflect that: cache the slow-moving **schedule/reference** data for a long time,
+and only use short TTLs for **live match data** during active games.
 
-**Action**: Add to fetch options:
+**Why a flat 5-minute TTL is wrong — the per-minute rate limit.** api-football
+enforces a **per-minute** request cap that is *separate* from the daily budget
+the dashboard shows (so "way under daily usage" can still get throttled). When
+over the minute cap, it returns **HTTP 200 with `{"errors":{"rateLimit":...}}`**,
+which our `footballRequest` treats as an invalid response. The signed-out home
+fans out across all 17 leagues (≈2 requests each ≈ 34 requests per cold load,
+already throttled to 3 concurrent in `controllerHome.mapWithConcurrency`). At a
+flat 300s TTL that whole fan-out re-fires every 5 minutes; because rate-limited
+responses are deliberately **not cached** (correct — don't cache bad data), a
+throttled window keeps re-firing on every load and sustains itself. Longer TTLs
+fix this at the root: once warm, repeat loads make **zero** API calls, so the
+fan-out rarely approaches the minute cap.
 
-```javascript
-{
-  cache: 'force-cache',
-  next: { revalidate: 300 } // 5 minutes
-}
-```
+**Tier by volatility:**
 
-**Impact**: api-sports.io calls cached, reduces from thousands to ~100/day
+| Data | Volatility | Target TTL |
+| --- | --- | --- |
+| Current season | ~once a year | 6 h |
+| Round names | fixed per season | 1 h |
+| Fixture schedule (kickoffs) | changes on draws/reschedules | 30 min |
+| Live scores / standings (during games) | per-minute while a match is live | 30–60 s, or on-demand `revalidateTag` |
+
+**Home previews — DONE** (branch `perf/game-aware-football-cache`): `app/lib/homeFootball.ts`
+already caches via `unstable_cache` but at a flat 300s. Raised to the schedule
+tiers above (season 6h, rounds 1h, fixtures 30min). Safe because the home
+previews render **only upcoming/schedule data — never live scores**, so they
+never need sub-minute freshness.
+
+**Bolão data — still open**: `app/lib/data.ts` (`fetchLeague()`, `fetchRounds()`,
+`fetchFixtures()`, `fetchStandings()`) pass no cache options → uncached. Add
+`next: { revalidate }` tiered as above: long for `fetchLeague`/`fetchRounds`
+(reference data), short for `fetchFixtures`/`fetchStandings` **only while a match
+in that bolão is live**. Prefer a long base TTL plus on-demand `revalidateTag`
+fired as results come in (see Step 10) over a blanket short TTL, so we don't pay
+the per-minute cost when nothing is being played.
+
+**Impact**: api-sports.io calls drop from thousands to ~100/day, and the signed-out
+home stops tripping the per-minute rate limit.
 
 ### Phase 2: Data Fetching Optimization
 

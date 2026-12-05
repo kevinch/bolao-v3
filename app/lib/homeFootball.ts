@@ -29,13 +29,24 @@ async function footballRequest(path: string): Promise<unknown[]> {
 
 // This app has not enabled Cache Components; use its supported Data Cache API.
 // Public football data only. Failed requests throw before they can enter the cache.
+//
+// TTLs are tiered by how often each piece of data actually changes. The home
+// previews render only upcoming/schedule data (fixture kickoffs, round names) —
+// never live scores — and that schedule is stable for hours between fixture
+// publishes. So these cache far longer than live match data would. Longer TTLs
+// also keep the per-league fan-out (one request per league per refresh window)
+// well under api-football's per-minute rate limit: once warm, repeat loads make
+// no API calls at all. Live-score freshness belongs to the bolão results pages,
+// not here (see docs/planning/PERFORMANCE_PLAN.md, Step 4).
+
+// The current season flips about once a year.
 export const fetchHomeCurrentSeason = cache(unstable_cache(async (leagueId: number) => {
   const response = await footballRequest(`leagues?id=${leagueId}`)
   const league = response[0] as { seasons?: Season[] } | undefined
   if (!league) return null
   if (!Array.isArray(league.seasons)) throw new Error("Invalid championship data")
   return league.seasons.find((season) => season.current) ?? null
-}, ["home-current-season-v2"], { revalidate: 3600 }))
+}, ["home-current-season-v2"], { revalidate: 21600 }))
 
 export const fetchHomeFixtures = cache(unstable_cache(async (leagueId: string, year: number) => {
   const query = `league=${encodeURIComponent(leagueId)}&season=${year}`
@@ -52,13 +63,16 @@ export const fetchHomeFixtures = cache(unstable_cache(async (leagueId: string, y
     throw new Error("Invalid fixture data")
   }
   return fixtures as FixtureData[]
-}, ["home-fixtures-v2"], { revalidate: 300 }))
+  // Fixture schedules change only when new fixtures are published (draws,
+  // reschedules), not minute to minute; 30 min keeps previews fresh enough.
+}, ["home-fixtures-v2"], { revalidate: 1800 }))
 
 const fetchHomeRounds = cache(unstable_cache(async (leagueId: string, year: number) => {
   const rounds = await footballRequest(`fixtures/rounds?league=${encodeURIComponent(leagueId)}&season=${year}`)
   if (!rounds.every((round) => typeof round === "string")) throw new Error("Invalid round data")
   return rounds as string[]
-}, ["home-rounds-v2"], { revalidate: 300 }))
+  // Round names are fixed for a season once published.
+}, ["home-rounds-v2"], { revalidate: 3600 }))
 
 export const fetchHomeSeason = cache(async (leagueId: string, year: number) => {
   const fixtures = await fetchHomeFixtures(leagueId, year)

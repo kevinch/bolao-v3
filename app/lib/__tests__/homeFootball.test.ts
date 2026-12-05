@@ -34,8 +34,10 @@ describe("public homepage football requests", () => {
     expect(await fetchHomeCurrentSeason(71)).toEqual({ year: 2026, current: true })
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(fetchMock.mock.calls[0][1].cache).toBe("no-store")
+    // Tiered by volatility: season (6h), rounds (1h), fixtures schedule (30m).
+    expect(cacheOptions).toContainEqual({ revalidate: 21600 })
     expect(cacheOptions).toContainEqual({ revalidate: 3600 })
-    expect(cacheOptions).toContainEqual({ revalidate: 300 })
+    expect(cacheOptions).toContainEqual({ revalidate: 1800 })
   })
 
   it("does not cache HTTP 200 rate-limit errors and recovers on a subsequent successful request", async () => {
