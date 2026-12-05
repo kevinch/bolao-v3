@@ -2,7 +2,7 @@
 
 import { useTransition } from "react"
 import { useLocale, useTranslations } from "next-intl"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { useTheme } from "next-themes"
 import {
   GlobeIcon,
@@ -26,17 +26,19 @@ import { cn } from "@/lib/utils"
 
 function usePreferences() {
   const locale = useLocale() as Locale
+  const pathname = usePathname()
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
   const [isPending, startTransition] = useTransition()
 
   function setLocale(nextLocale: string) {
     if (!locales.includes(nextLocale as Locale)) return
+    if (nextLocale === locale) return
 
-    // next-intl: persist locale on user action (not during render)
-    document.cookie = `NEXT_LOCALE=${nextLocale};path=/;max-age=31536000`
+    // Locale lives in the URL prefix (localePrefix: "always"); navigate to the
+    // same route under the selected locale instead of setting a cookie.
     startTransition(() => {
-      router.refresh()
+      router.replace(pathname, { locale: nextLocale as Locale })
     })
   }
 

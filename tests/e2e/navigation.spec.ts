@@ -11,10 +11,10 @@ test("mobile menu navigation starts the next page at the top", async ({
   await page.getByRole("button", { name: "Open menu" }).click()
   await page.getByRole("link", { name: "About", exact: true }).click()
 
-  await expect(page).toHaveURL(/\/about$/)
+  await expect(page).toHaveURL(/\/en\/about$/)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
 
   await page.goBack()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/en$/)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
 })

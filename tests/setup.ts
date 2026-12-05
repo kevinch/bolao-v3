@@ -41,14 +41,21 @@ vi.mock('next-intl', () => {
       return t
     },
     useLocale: () => 'en',
+    hasLocale: (locales: readonly string[], locale: unknown) =>
+      typeof locale === 'string' && locales.includes(locale),
     NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => children,
   }
 })
 
 // Mock next-intl/server (server-side)
 vi.mock('next-intl/server', () => {
+  // Accepts both the string form `getTranslations("ns")` and the object form
+  // `getTranslations({ locale, namespace })` used for static rendering.
+  const resolveNamespace = (arg?: string | { namespace?: string }) =>
+    typeof arg === 'string' ? arg : arg?.namespace
   return {
-    getTranslations: async (namespace?: string) => {
+    getTranslations: async (arg?: string | { namespace?: string }) => {
+      const namespace = resolveNamespace(arg)
       const t = (
         key: string,
         values?: Record<string, string | number | Date>
@@ -64,6 +71,7 @@ vi.mock('next-intl/server', () => {
     },
     getLocale: vi.fn(async () => 'en'),
     getMessages: async () => en,
+    setRequestLocale: vi.fn(),
   }
 })
 
@@ -90,6 +98,35 @@ vi.mock('next/navigation', () => {
       get: vi.fn(),
     }),
     usePathname: () => '/',
+  }
+})
+
+// Mock locale-aware navigation wrappers (next-intl)
+vi.mock('@/i18n/navigation', () => {
+  const React = require('react')
+  return {
+    Link: ({
+      children,
+      href,
+      ...props
+    }: {
+      children: any
+      href: string | { pathname?: string }
+      [key: string]: any
+    }) => {
+      const resolved = typeof href === 'string' ? href : (href?.pathname ?? '#')
+      return React.createElement('a', { href: resolved, ...props }, children)
+    },
+    useRouter: () => ({
+      push: vi.fn(),
+      replace: vi.fn(),
+      prefetch: vi.fn(),
+      back: vi.fn(),
+      refresh: vi.fn(),
+    }),
+    usePathname: () => '/',
+    redirect: vi.fn(),
+    getPathname: vi.fn(() => '/'),
   }
 })
 

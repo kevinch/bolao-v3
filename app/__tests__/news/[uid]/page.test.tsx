@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import NewsPost, { generateMetadata } from "@/app/news/[uid]/page"
+import NewsPost, { generateMetadata } from "@/app/[locale]/news/[uid]/page"
 import { createClient } from "@/prismicio"
 
 // Mock dependencies
@@ -68,7 +68,7 @@ describe("NewsPost", () => {
 
     expect(metadata.title).toBe("Test News Title")
     expect(metadata.description).toContain("Test news content")
-    expect(metadata.alternates?.canonical).toBe("/news/test-news-post")
+    expect(metadata.alternates?.canonical).toBe("/en/news/test-news-post")
   })
 
   it("should prefer Prismic meta fields when present", async () => {

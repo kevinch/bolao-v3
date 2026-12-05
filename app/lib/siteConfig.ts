@@ -13,3 +13,19 @@ export const SITE_DESCRIPTION = SITE_DESCRIPTIONS.en
 export function getSiteDescription(locale: string) {
   return SITE_DESCRIPTIONS[locale as keyof typeof SITE_DESCRIPTIONS] ?? SITE_DESCRIPTION
 }
+
+export const SITE_LOCALES = ["en", "pt-br"] as const
+
+/**
+ * Metadata `alternates` for a translated, locale-prefixed page: a canonical URL
+ * pointing at the current locale's real URL, plus hreflang alternates for every
+ * locale. `path` is the unprefixed route (e.g. "/about", or "" for home).
+ */
+export function getLocalizedAlternates(locale: string, path: string) {
+  return {
+    canonical: `/${locale}${path}`,
+    languages: Object.fromEntries(
+      SITE_LOCALES.map((l) => [l, `/${l}${path}`])
+    ),
+  }
+}

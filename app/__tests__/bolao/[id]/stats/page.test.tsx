@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import StatsPage from "@/app/bolao/[id]/stats/page"
+import StatsPage from "@/app/[locale]/bolao/[id]/stats/page"
 import { getData } from "@/app/lib/controllerStats"
 import { auth } from "@clerk/nextjs/server"
 

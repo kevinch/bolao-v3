@@ -37,8 +37,21 @@ const { mockRouterRefresh } = vi.hoisted(() => ({
   mockRouterRefresh: vi.fn(),
 }))
 
-vi.mock("next/navigation", () => ({
+vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ refresh: mockRouterRefresh }),
+  Link: ({
+    children,
+    href,
+    ...props
+  }: {
+    children: React.ReactNode
+    href: string | { pathname?: string }
+    [key: string]: unknown
+  }) => (
+    <a href={typeof href === "string" ? href : (href?.pathname ?? "#")} {...props}>
+      {children}
+    </a>
+  ),
 }))
 
 // Mock child components

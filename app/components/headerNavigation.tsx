@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
+import { useAuth } from "@clerk/nextjs"
 import { HamburgerMenuIcon } from "@radix-ui/react-icons"
 
 import { Button } from "@/components/ui/button"
@@ -18,10 +18,6 @@ import {
 import { cn } from "@/lib/utils"
 import { MobilePreferences, PreferencesMenu } from "./preferencesMenu"
 import UserButtonWrapper from "./userButtonWrapper"
-
-type HeaderNavigationProps = {
-  isSignedIn: boolean
-}
 
 type NavigationLink = {
   href: string
@@ -73,9 +69,9 @@ function NavigationLink({
   return mobile ? <SheetClose asChild>{anchor}</SheetClose> : anchor
 }
 
-export default function HeaderNavigation({
-  isSignedIn,
-}: HeaderNavigationProps) {
+export default function HeaderNavigation() {
+  const { isSignedIn: clerkSignedIn } = useAuth()
+  const isSignedIn = Boolean(clerkSignedIn)
   const pathname = usePathname()
   const common = useTranslations("common")
   const t = useTranslations("navigation")

@@ -6,7 +6,24 @@ import ChampionshipCreateLink from "@/app/ui/home/championshipCreateLink"
 import { COMPETITION_INTENT_KEY, rememberCompetition, consumeCompetition } from "@/app/lib/competitionIntent"
 import { SESSION_STORAGE_INVITE_KEY } from "@/app/lib/utils"
 const { replace, get } = vi.hoisted(() => ({ replace: vi.fn(), get: vi.fn() }))
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }), useSearchParams: () => ({ get }) }))
+vi.mock("next/navigation", () => ({ useSearchParams: () => ({ get }) }))
+vi.mock("@/i18n/navigation", () => ({
+  useRouter: () => ({ replace }),
+  usePathname: () => "/",
+  Link: ({
+    children,
+    href,
+    ...props
+  }: {
+    children: React.ReactNode
+    href: string | { pathname?: string }
+    [key: string]: unknown
+  }) => (
+    <a href={typeof href === "string" ? href : (href?.pathname ?? "#")} {...props}>
+      {children}
+    </a>
+  ),
+}))
 
 describe("championship signup journey", () => {
   beforeEach(() => { sessionStorage.clear(); vi.clearAllMocks() })

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/i18n/navigation"
 
 // Module-level flag so a scroll request survives components that unmount during
 // a route change (e.g. the per-page bolão tab bar). It is only ever set by a

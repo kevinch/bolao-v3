@@ -3,15 +3,11 @@ import { fireEvent, render } from "@testing-library/react"
 import { vi } from "vitest"
 import Header from "../header"
 
-// Mock Clerk auth
-const mockAuth = vi.fn()
-vi.mock("@clerk/nextjs/server", () => ({
-  auth: () => mockAuth(),
-}))
-
-// Mock Clerk UserButton
+// HeaderNavigation reads auth on the client via useAuth().
+const mockUseAuth = vi.fn()
 vi.mock("@clerk/nextjs", () => ({
   UserButton: () => <div data-testid="user-button">User Button</div>,
+  useAuth: () => mockUseAuth(),
 }))
 
 // Mock UserButtonWrapper component
@@ -30,7 +26,7 @@ vi.mock("../logoSvg", () => ({
 
 describe("Header", () => {
   it("should render logo link", async () => {
-    mockAuth.mockResolvedValue({ userId: null })
+    mockUseAuth.mockReturnValue({ isLoaded: true, isSignedIn: false, userId: null })
 
     const HeaderComponent = await Header()
     render(HeaderComponent)
@@ -43,7 +39,7 @@ describe("Header", () => {
   })
 
   it("should render LogoSvg with correct props", async () => {
-    mockAuth.mockResolvedValue({ userId: null })
+    mockUseAuth.mockReturnValue({ isLoaded: true, isSignedIn: false, userId: null })
 
     const HeaderComponent = await Header()
     render(HeaderComponent)
@@ -54,7 +50,7 @@ describe("Header", () => {
   })
 
   it("should render UserButton when user is authenticated", async () => {
-    mockAuth.mockResolvedValue({ userId: "user123" })
+    mockUseAuth.mockReturnValue({ isLoaded: true, isSignedIn: true, userId: "user123" })
 
     const HeaderComponent = await Header()
     render(HeaderComponent)
@@ -73,7 +69,7 @@ describe("Header", () => {
   })
 
   it("should not render UserButton when user is not authenticated", async () => {
-    mockAuth.mockResolvedValue({ userId: null })
+    mockUseAuth.mockReturnValue({ isLoaded: true, isSignedIn: false, userId: null })
 
     const HeaderComponent = await Header()
     render(HeaderComponent)
@@ -82,7 +78,7 @@ describe("Header", () => {
   })
 
   it("shows acquisition and public navigation when signed out", async () => {
-    mockAuth.mockResolvedValue({ userId: null })
+    mockUseAuth.mockReturnValue({ isLoaded: true, isSignedIn: false, userId: null })
 
     const HeaderComponent = await Header()
     render(HeaderComponent)

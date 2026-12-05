@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { asText } from "@prismicio/client"
 import { formatDateNews } from "@/app/lib/utils"
@@ -21,7 +21,7 @@ function NewsList({ documents }: { documents: NewsDocument[] }) {
   return (
     <>
       {documents.map((document) => (
-        <article className="mb-20" key={document.id}>
+        <article className="mb-20" key={document.id} lang="en">
           <h2 className="text-2xl">
             <Link href={`/news/${document.uid}`} className="hover:underline">
               {asText(document.data.title)}
