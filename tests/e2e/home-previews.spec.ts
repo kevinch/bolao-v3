@@ -25,7 +25,7 @@ test("championship previews stay compact and carry a choice to signup", async ({
   await page.screenshot({ path: testInfo.outputPath("visitor-desktop.png"), fullPage: true })
   if (count > 0) {
     const href = await actions.first().getAttribute("href")
-    expect(href).toMatch(/^\/sign-up\?competitionId=\d+$/)
+    expect(href).toMatch(/^\/en\/sign-up\?competitionId=\d+$/)
     await actions.first().click()
     await expect(page).toHaveURL(new RegExp(href!.replace("?", "\\?")))
     await expect(page.getByRole("heading", { name: "Register" })).toBeVisible()

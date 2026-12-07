@@ -1,9 +1,9 @@
 "use client"
 
 import { useLocale, useTranslations } from "next-intl"
-import { useRouter } from "next/navigation"
 import { useTransition } from "react"
 import { GlobeIcon } from "@radix-ui/react-icons"
+import { usePathname, useRouter } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -20,15 +20,15 @@ export default function LanguageSwitcher({
 }) {
   const t = useTranslations("language")
   const currentLocale = useLocale() as Locale
+  const pathname = usePathname()
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
   function setLocale(locale: Locale) {
-    // next-intl: persist locale on user action (not during render)
-    // eslint-disable-next-line react-hooks/immutability -- document.cookie is the intended API
-    document.cookie = `NEXT_LOCALE=${locale};path=/;max-age=31536000`
+    if (locale === currentLocale) return
+    // Navigate to the same route under the selected locale prefix.
     startTransition(() => {
-      router.refresh()
+      router.replace(pathname, { locale })
     })
   }
 

@@ -15,7 +15,7 @@ describe("sitemap", () => {
     ;(createClient as ReturnType<typeof vi.fn>).mockReturnValue(mockClient)
   })
 
-  it("includes static routes", async () => {
+  it("includes locale-prefixed static routes with hreflang alternates", async () => {
     mockClient.getAllByType.mockResolvedValue([])
 
     const result = await sitemap()
@@ -23,30 +23,32 @@ describe("sitemap", () => {
     expect(result).toEqual(
       expect.arrayContaining([
         {
-          url: SITE_URL,
+          url: `${SITE_URL}/en`,
           changeFrequency: "weekly",
           priority: 1,
+          alternates: {
+            languages: {
+              en: `${SITE_URL}/en`,
+              "pt-br": `${SITE_URL}/pt-br`,
+            },
+          },
         },
         {
-          url: `${SITE_URL}/about`,
+          url: `${SITE_URL}/pt-br/about`,
           changeFrequency: "monthly",
           priority: 0.8,
-        },
-        {
-          url: `${SITE_URL}/faq`,
-          changeFrequency: "monthly",
-          priority: 0.8,
-        },
-        {
-          url: `${SITE_URL}/news`,
-          changeFrequency: "weekly",
-          priority: 0.7,
+          alternates: {
+            languages: {
+              en: `${SITE_URL}/en/about`,
+              "pt-br": `${SITE_URL}/pt-br/about`,
+            },
+          },
         },
       ])
     )
   })
 
-  it("adds news article routes from Prismic", async () => {
+  it("adds English-canonical news article routes from Prismic", async () => {
     mockClient.getAllByType.mockResolvedValue([
       {
         uid: "world-cup-preview",
@@ -59,7 +61,7 @@ describe("sitemap", () => {
     expect(createClient).toHaveBeenCalledOnce()
     expect(mockClient.getAllByType).toHaveBeenCalledWith("news")
     expect(result).toContainEqual({
-      url: `${SITE_URL}/news/world-cup-preview`,
+      url: `${SITE_URL}/en/news/world-cup-preview`,
       lastModified: new Date("2026-01-15T12:00:00.000Z"),
       changeFrequency: "monthly",
       priority: 0.6,
@@ -71,7 +73,8 @@ describe("sitemap", () => {
 
     const result = await sitemap()
 
-    expect(result).toHaveLength(4)
+    // 2 locales × 4 localized paths (home, /about, /faq, /news)
+    expect(result).toHaveLength(8)
     expect(result.every((entry) => !entry.url.includes("/news/"))).toBe(true)
   })
 })

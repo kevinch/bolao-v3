@@ -1,14 +1,11 @@
-import { auth } from "@clerk/nextjs/server"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 
 import LogoSvg from "./logoSvg"
 import BackgroundStripes from "./backgroundStripes"
 import HeaderNavigation from "./headerNavigation"
 import HeaderShell from "./headerShell"
 
-async function Header() {
-  const { userId }: { userId: string | null } = await auth()
-
+function Header() {
   return (
     <HeaderShell>
       <div aria-hidden>
@@ -24,7 +21,7 @@ async function Header() {
           <LogoSvg size={80} />
         </Link>
         <div className="min-w-0">
-          <HeaderNavigation isSignedIn={Boolean(userId)} />
+          <HeaderNavigation />
         </div>
       </div>
     </HeaderShell>

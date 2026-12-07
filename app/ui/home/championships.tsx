@@ -4,7 +4,7 @@ import MatchPreview from "./matchPreview"
 import ChampionshipCreateLink from "./championshipCreateLink"
 import { ArrowRightIcon } from "@radix-ui/react-icons"
 import ChampionshipLogo from "./championshipLogo"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Button } from "@/components/ui/button"
 
 export default async function Championships({ onboarding = false }: { onboarding?: boolean } = {}) {

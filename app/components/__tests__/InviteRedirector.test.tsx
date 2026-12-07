@@ -3,9 +3,9 @@ import { render } from "@testing-library/react"
 import InviteRedirector from "../InviteRedirector"
 import { SESSION_STORAGE_INVITE_KEY } from "@/app/lib/utils"
 
-// Mock next/navigation
+// Component navigates via the locale-aware router.
 const mockReplace = vi.fn()
-vi.mock("next/navigation", () => ({
+vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({
     replace: mockReplace,
   }),

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/i18n/navigation"
 
 import { SESSION_STORAGE_INVITE_KEY } from "@/app/lib/utils"
 import { clearCompetition, consumeCompetition } from "@/app/lib/competitionIntent"
