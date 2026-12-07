@@ -67,9 +67,39 @@ export const FOOTBALL_API_SPORTS_LEAGUES = [
     id: 140,
   },
   {
+    name: "Serie A",
+    countryName: "Italy",
+    id: 135,
+  },
+  {
+    name: "Bundesliga",
+    countryName: "Germany",
+    id: 78,
+  },
+  {
     name: "Copa do Brasil",
     countryName: "Brazil",
     id: 73,
+  },
+  {
+    name: "Campeonato Paulista",
+    countryName: "Brazil",
+    id: 475,
+  },
+  {
+    name: "Campeonato Carioca",
+    countryName: "Brazil",
+    id: 624,
+  },
+  {
+    name: "Campeonato Mineiro",
+    countryName: "Brazil",
+    id: 629,
+  },
+  {
+    name: "Campeonato Gaúcho",
+    countryName: "Brazil",
+    id: 477,
   },
   {
     name: "Copa America",
@@ -80,6 +110,11 @@ export const FOOTBALL_API_SPORTS_LEAGUES = [
     name: "CONMEBOL Libertadores",
     countryName: "World",
     id: 13,
+  },
+  {
+    name: "CONMEBOL Sudamericana",
+    countryName: "World",
+    id: 11,
   },
   { name: "FIFA Club World Cup", countryName: "World", id: 15 },
   { name: "World Cup", countryName: "World", id: 1 },

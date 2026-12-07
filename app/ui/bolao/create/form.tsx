@@ -41,33 +41,24 @@ function Form({ leagues, competitionId }: FormProps) {
     leagueLogo?: string
   } | null>(null)
 
-  const orderedLeaguesByCountryName = Object.values(
-    leagues.reduce(
-      (acc, competition) => {
-        const { countryName } = competition
-        if (!acc[countryName]) {
-          acc[countryName] = []
-        }
-        acc[countryName].push(competition)
-        return acc
-      },
-      {} as { [key: string]: League[] }
-    )
+  const leaguesByCountryName = leagues.reduce(
+    (acc, competition) => {
+      const { countryName } = competition
+      if (!acc[countryName]) {
+        acc[countryName] = []
+      }
+      acc[countryName].push(competition)
+      return acc
+    },
+    {} as { [key: string]: League[] }
   )
 
-  // Sorting the inner arrays by 'name' in each country group
-  for (const country in orderedLeaguesByCountryName) {
-    orderedLeaguesByCountryName[country].sort((a, b) =>
-      a.name.localeCompare(b.name)
+  // Countries alphabetical, competitions alphabetical within each country.
+  const finalOrderedResult = Object.entries(leaguesByCountryName)
+    .sort(([countryA], [countryB]) => countryA.localeCompare(countryB))
+    .map(([, competitions]) =>
+      [...competitions].sort((a, b) => a.name.localeCompare(b.name))
     )
-  }
-
-  // Sorting the outer array by 'countryName'
-  // It should be countryA.localeCompare(countryB)
-  // For some reason it has to be inverted here
-  const finalOrderedResult = Object.entries(orderedLeaguesByCountryName)
-    .sort(([countryA], [countryB]) => countryB.localeCompare(countryA))
-    .map(([, competitions]) => competitions)
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()

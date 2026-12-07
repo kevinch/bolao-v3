@@ -1,9 +1,22 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { GlobeIcon } from "@radix-ui/react-icons"
 import PageTitle from "@/app/components/pageTitle"
 import JsonLd from "@/app/components/jsonLd"
 import { getLocalizedAlternates } from "@/app/lib/siteConfig"
 import { FOOTBALL_API_SPORTS_LEAGUES } from "@/app/lib/utils"
+
+// Country flags from the api-sports CDN (same source as competition logos).
+// "World" competitions have no national flag and fall back to a globe icon.
+const COUNTRY_FLAGS: Record<string, string> = {
+  Brazil: "https://media.api-sports.io/flags/br.svg",
+  England: "https://media.api-sports.io/flags/gb-eng.svg",
+  France: "https://media.api-sports.io/flags/fr.svg",
+  Germany: "https://media.api-sports.io/flags/de.svg",
+  Italy: "https://media.api-sports.io/flags/it.svg",
+  Portugal: "https://media.api-sports.io/flags/pt.svg",
+  Spain: "https://media.api-sports.io/flags/es.svg",
+}
 
 const QUESTION_KEYS = ["1", "2", "3", "4", "5", "6", "7"] as const
 const SCORING_TIER_KEYS = [
@@ -18,7 +31,7 @@ const SCORING_TIER_KEYS = [
 type FaqTranslator = Awaited<ReturnType<typeof getTranslations<"faq">>>
 
 // Supported competitions grouped by country, ordered the same way as the
-// create-bolão form's select: countries reverse-alphabetical, competitions
+// create-bolão form's select: countries alphabetical, competitions
 // alphabetical within each country.
 const competitionsByCountry = Object.entries(
   FOOTBALL_API_SPORTS_LEAGUES.reduce<Record<string, string[]>>(
@@ -29,9 +42,10 @@ const competitionsByCountry = Object.entries(
     {}
   )
 )
-  .sort(([countryA], [countryB]) => countryB.localeCompare(countryA))
+  .sort(([countryA], [countryB]) => countryA.localeCompare(countryB))
   .map(([country, names]) => ({
     country,
+    flag: COUNTRY_FLAGS[country] ?? null,
     names: [...names].sort((a, b) => a.localeCompare(b)),
   }))
 
@@ -120,9 +134,26 @@ export default async function Faq() {
             <>
               <p className="mb-4">{t("a6")}</p>
               <div className="space-y-4">
-                {competitionsByCountry.map(({ country, names }) => (
+                {competitionsByCountry.map(({ country, flag, names }) => (
                   <div key={country}>
-                    <p className="font-medium">{country}</p>
+                    <p className="flex items-center gap-2 font-medium">
+                      {flag ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={flag}
+                          alt=""
+                          width={20}
+                          height={14}
+                          className="h-3.5 w-5 shrink-0 rounded-sm border border-border object-cover"
+                        />
+                      ) : (
+                        <GlobeIcon
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-muted-foreground"
+                        />
+                      )}
+                      {country}
+                    </p>
                     <ul className="list-disc pl-6 mt-1 space-y-1">
                       {names.map((name) => (
                         <li key={name}>{name}</li>

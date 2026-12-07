@@ -52,8 +52,12 @@ test("Full bolão flow: create, navigate, and delete a bolão", async ({
   await page.getByRole("textbox", { name: "Password" }).fill(testPassword)
   await page.getByRole("button", { name: "Continue" }).click()
 
-  // Verify login was successful by checking for the welcome message
-  await expect(page.getByText(`${expectedUsername}.`)).toBeVisible()
+  // Verify login was successful by checking for the welcome message.
+  // Scope to <main> so the match can't also hit Next's route-announcer
+  // live region (#__next-route-announcer__), which echoes the username.
+  await expect(
+    page.getByRole("main").getByText(`${expectedUsername}.`)
+  ).toBeVisible()
 
   // Verify the short "Create" link is visible on the home page
   await expect(
@@ -111,8 +115,13 @@ test("Full bolão flow: create, navigate, and delete a bolão", async ({
   await expect(page.getByRole("link", { name: /^RESULTS$/ })).toBeVisible()
   await expect(page.getByRole("link", { name: /^LEAD$/ })).toBeVisible()
 
-  // Verify the "Next games" section is visible
-  await expect(page.getByRole("heading", { name: "Next games" })).toBeVisible()
+  // Verify the results table header is shown. It reads "Next games" when the
+  // competition still has open fixtures, or "Previous games" once the season
+  // has finished — a valid bolão can legitimately have no upcoming games
+  // (e.g. a competition that is between seasons), so accept either.
+  await expect(
+    page.getByRole("heading", { name: /^(Next|Previous) games$/ })
+  ).toBeVisible()
 
   // Navigate to the BET page
   await page.getByRole("link", { name: /^BET$/ }).click()
