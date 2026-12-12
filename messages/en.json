@@ -394,5 +394,105 @@
     "awaitingData": "Match details will be available soon.",
     "unavailable": "We couldn’t load match details right now. Please try again later.",
     "noUpcoming": "No upcoming games to show right now."
+  },
+  "competitionLanding": {
+    "indexTitle": "Prediction pools by competition",
+    "indexSubtitle": "Pick a competition and start a free bolão with your friends — predict the scores, invite your group and follow a live leaderboard.",
+    "indexMetaTitle": "Soccer prediction pools by competition",
+    "indexMetaDescription": "Create a free bolão for the World Cup, Brasileirão, Champions League, Premier League and more. Predict scores, invite friends and follow a live leaderboard — no money involved.",
+    "breadcrumbHome": "Home",
+    "breadcrumbIndex": "Competitions",
+    "backToAll": "See all competitions",
+    "howToTitle": "How to create your bolão",
+    "step1Title": "Create the pool",
+    "step1Desc": "Start a free bolão in a couple of taps — no download and no payment.",
+    "step2Title": "Invite your friends",
+    "step2Desc": "Share one link. Friends join and make their score predictions before kickoff.",
+    "step3Title": "Follow the leaderboard",
+    "step3Desc": "Scores update automatically as matches finish. See who tops the table.",
+    "whyTitle": "Why run your pool here",
+    "benefitFreeTitle": "100% free",
+    "benefitFreeDesc": "No subscriptions, no hidden costs and no real-money betting — ever.",
+    "benefitLiveTitle": "Automatic live scoring",
+    "benefitLiveDesc": "Fixtures and results sync from official data, so the standings keep themselves.",
+    "benefitAnywhereTitle": "Works on any device",
+    "benefitAnywhereDesc": "Play in English or Portuguese in the browser — nothing to install.",
+    "ctaTitle": "Ready to start your bolão?",
+    "ctaButton": "Create your free bolão",
+    "ctaButtonAria": "Create a free bolão",
+    "pages": {
+      "worldCup": {
+        "name": "World Cup",
+        "h1": "World Cup prediction pool",
+        "metaTitle": "World Cup prediction pool — free bolão with friends",
+        "metaDescription": "Run a free World Cup bolão with friends. Predict every match score, invite your group with one link and follow a live leaderboard. No money, 100% free.",
+        "intro": "A World Cup bolão is the classic Brazilian way to live the tournament: everyone predicts the scores and the group competes for bragging rights, from the group stage to the final.",
+        "highlight": "Bolão.io handles the fixtures and scoring automatically for every round, so you can focus on your picks and the trash talk — not spreadsheets.",
+        "howToName": "How to create a World Cup bolão on Bolão.io"
+      },
+      "brasileirao": {
+        "name": "Brasileirão",
+        "h1": "Brasileirão prediction pool",
+        "metaTitle": "Brasileirão prediction pool — free bolão with friends",
+        "metaDescription": "Create a free Brasileirão bolão. Predict every Série A round, invite friends with one link and track a live leaderboard across all 38 rounds. No money involved.",
+        "intro": "The Brasileirão runs for 38 rounds and nearly the whole year — the perfect backdrop for a season-long bolão where every weekend's results reshuffle the standings.",
+        "highlight": "Add your friends once and keep score all season: Bolão.io updates points automatically after each round, right through to the title race.",
+        "howToName": "How to create a Brasileirão bolão on Bolão.io"
+      },
+      "championsLeague": {
+        "name": "Champions League",
+        "h1": "Champions League prediction pool",
+        "metaTitle": "Champions League prediction pool — free bolão",
+        "metaDescription": "Run a free Champions League bolão with friends. Predict the scores from the league phase to the final, invite your group and follow a live leaderboard. 100% free.",
+        "intro": "Europe's biggest club nights are even better with a bolão: pick the scores across the league phase and the knockouts, and settle who really knows the Champions League.",
+        "highlight": "From midweek matchdays to the final, Bolão.io tracks every result and keeps the group's standings up to date automatically.",
+        "howToName": "How to create a Champions League bolão on Bolão.io"
+      },
+      "premierLeague": {
+        "name": "Premier League",
+        "h1": "Premier League prediction pool",
+        "metaTitle": "Premier League prediction pool — free bolão with friends",
+        "metaDescription": "Create a free Premier League bolão. Predict every matchweek, invite friends with one link and follow a live leaderboard all season. No money, 100% free.",
+        "intro": "The Premier League's packed calendar makes for a brilliant season-long bolão — 38 matchweeks of predictions and a leaderboard that never stops moving.",
+        "highlight": "Set it up once and Bolão.io does the rest: results sync automatically and the table updates after every round.",
+        "howToName": "How to create a Premier League bolão on Bolão.io"
+      },
+      "libertadores": {
+        "name": "Copa Libertadores",
+        "h1": "Copa Libertadores prediction pool",
+        "metaTitle": "Copa Libertadores prediction pool — free bolão",
+        "metaDescription": "Run a free Copa Libertadores bolão with friends. Predict the scores from the group stage to the final, invite your group and track a live leaderboard. 100% free.",
+        "intro": "South America's premier club competition is made for a bolão — predict the scores through the group stage and the knockout nights all the way to the final.",
+        "highlight": "Bolão.io keeps the fixtures and standings current for every round, so the group can argue about picks instead of chasing results.",
+        "howToName": "How to create a Copa Libertadores bolão on Bolão.io"
+      },
+      "copaAmerica": {
+        "name": "Copa América",
+        "h1": "Copa América prediction pool",
+        "metaTitle": "Copa América prediction pool — free bolão with friends",
+        "metaDescription": "Create a free Copa América bolão. Predict every match, invite friends with one link and follow a live leaderboard from the group stage to the final. No money involved.",
+        "intro": "A Copa América bolão turns every national-team clash into a group contest — predict the scores and see who reads South America's tournament best.",
+        "highlight": "From the group stage to the final, Bolão.io scores each match automatically and keeps your leaderboard up to date.",
+        "howToName": "How to create a Copa América bolão on Bolão.io"
+      },
+      "laLiga": {
+        "name": "La Liga",
+        "h1": "La Liga prediction pool",
+        "metaTitle": "La Liga prediction pool — free bolão with friends",
+        "metaDescription": "Run a free La Liga bolão. Predict every matchday, invite friends with one link and track a live leaderboard across the whole Spanish season. 100% free.",
+        "intro": "Spain's top flight is a season-long story — a La Liga bolão lets your group predict every matchday and compete from the opening weekend to the title decider.",
+        "highlight": "Bolão.io updates results and standings automatically after each round, so keeping score takes no effort.",
+        "howToName": "How to create a La Liga bolão on Bolão.io"
+      },
+      "copaDoBrasil": {
+        "name": "Copa do Brasil",
+        "h1": "Copa do Brasil prediction pool",
+        "metaTitle": "Copa do Brasil prediction pool — free bolão",
+        "metaDescription": "Create a free Copa do Brasil bolão with friends. Predict the two-legged ties from the early rounds to the final, invite your group and follow a live leaderboard. 100% free.",
+        "intro": "The Copa do Brasil's knockout ties bring the drama — a bolão lets your group predict every leg and track who calls the upsets right.",
+        "highlight": "Bolão.io follows each round automatically, keeping the fixtures and the leaderboard current all the way to the final.",
+        "howToName": "How to create a Copa do Brasil bolão on Bolão.io"
+      }
+    }
   }
 }

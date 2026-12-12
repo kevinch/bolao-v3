@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 import sitemap from "../sitemap"
 import { createClient } from "@/prismicio"
 import { SITE_URL } from "@/app/lib/siteConfig"
+import { competitionLandings } from "@/app/lib/competitionLandings"
 
 vi.mock("@/prismicio")
 
@@ -73,8 +74,10 @@ describe("sitemap", () => {
 
     const result = await sitemap()
 
-    // 2 locales × 4 localized paths (home, /about, /faq, /news)
-    expect(result).toHaveLength(8)
+    // 2 locales × (home, /about, /faq, /news, /competitions index + one page
+    // per curated competition)
+    const expectedStaticRoutes = 2 * (5 + competitionLandings.length)
+    expect(result).toHaveLength(expectedStaticRoutes)
     expect(result.every((entry) => !entry.url.includes("/news/"))).toBe(true)
   })
 })

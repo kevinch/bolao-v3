@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { createClient } from "@/prismicio"
 import { SITE_URL } from "@/app/lib/siteConfig"
+import { competitionLandings } from "@/app/lib/competitionLandings"
 import { locales } from "@/i18n/config"
 
 // Public, localized routes (translated UI): one entry per locale with hreflang
@@ -10,6 +11,12 @@ const localizedPaths = [
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/faq", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/news", changeFrequency: "weekly" as const, priority: 0.7 },
+  { path: "/competitions", changeFrequency: "monthly" as const, priority: 0.7 },
+  ...competitionLandings.map(({ slug }) => ({
+    path: `/competitions/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
 ]
 
 function languagesFor(path: string) {
