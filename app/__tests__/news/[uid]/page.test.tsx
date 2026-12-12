@@ -1,6 +1,9 @@
 import { render, screen } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import NewsPost, { generateMetadata } from "@/app/[locale]/news/[uid]/page"
+import NewsPost, {
+  generateMetadata,
+  generateStaticParams,
+} from "@/app/[locale]/news/[uid]/page"
 import { createClient } from "@/prismicio"
 
 // Mock dependencies
@@ -32,6 +35,7 @@ describe("NewsPost", () => {
 
   const mockClient = {
     getByUID: vi.fn(),
+    getAllByType: vi.fn(),
   }
 
   beforeEach(() => {
@@ -69,6 +73,20 @@ describe("NewsPost", () => {
     expect(metadata.title).toBe("Test News Title")
     expect(metadata.description).toContain("Test news content")
     expect(metadata.alternates?.canonical).toBe("/en/news/test-news-post")
+  })
+
+  it("should generate static params for every published post, skipping null uids", async () => {
+    ;(createClient as any).mockReturnValue(mockClient)
+    mockClient.getAllByType.mockResolvedValue([
+      { uid: "first-post" },
+      { uid: null },
+      { uid: "second-post" },
+    ])
+
+    const params = await generateStaticParams()
+
+    expect(mockClient.getAllByType).toHaveBeenCalledWith("news")
+    expect(params).toEqual([{ uid: "first-post" }, { uid: "second-post" }])
   })
 
   it("should prefer Prismic meta fields when present", async () => {
