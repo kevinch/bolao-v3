@@ -21,6 +21,21 @@ async function getDocument(uid: string) {
   return client.getByUID("news", uid).catch(() => null)
 }
 
+// Prerender every published news post at build time (Phase 3 — ISR). The parent
+// `[locale]` segment generates the locales, so each post is built for both.
+// `dynamicParams` stays at its default (true): posts published after a build
+// render on demand and are then cached, kept fresh by the `prismic` tag that
+// `POST /api/revalidate` revalidates.
+export async function generateStaticParams() {
+  const client = createClient()
+  const posts = await client.getAllByType("news")
+
+  return posts
+    .map((post) => post.uid)
+    .filter((uid): uid is string => Boolean(uid))
+    .map((uid) => ({ uid }))
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { uid } = await props.params
   const document = await getDocument(uid)
