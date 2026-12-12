@@ -201,9 +201,12 @@ export async function fetchLeague(leagueId: number) {
   myHeaders.append("x-rapidapi-key", token)
   myHeaders.append("x-rapidapi-host", "v3.football.api-sports.io")
 
+  // League metadata (name, country, logo, seasons) is static for the season,
+  // so cache it for 6h. The tag allows on-demand refresh (PERFORMANCE_PLAN Step 10).
   const requestOptions = {
     method: "GET",
     headers: myHeaders,
+    next: { revalidate: 21600, tags: ["football-league"] },
   }
 
   const url = `${FOOTBALL_API_SPORTS}/leagues?id=${leagueId}`
@@ -241,9 +244,11 @@ export async function fetchRounds({
   myHeaders.append("x-rapidapi-key", token)
   myHeaders.append("x-rapidapi-host", "v3.football.api-sports.io")
 
+  // The list of round names for a season is stable; cache 1h.
   const requestOptions = {
     method: "GET",
     headers: myHeaders,
+    next: { revalidate: 3600, tags: ["football-rounds"] },
   }
 
   let url = `${FOOTBALL_API_SPORTS}/fixtures/rounds?league=${leagueId}&season=${year}`
@@ -284,9 +289,12 @@ export async function fetchFixtures({
   myHeaders.append("x-rapidapi-key", token)
   myHeaders.append("x-rapidapi-host", "v3.football.api-sports.io")
 
+  // Fixtures carry live scores during games: keep a short 5m base TTL and rely on
+  // on-demand revalidateTag during live games (PERFORMANCE_PLAN Step 10) for instant updates.
   const requestOptions = {
     method: "GET",
     headers: myHeaders,
+    next: { revalidate: 300, tags: ["football-fixtures"] },
   }
 
   let url = `${FOOTBALL_API_SPORTS}/fixtures?league=${leagueId}&season=${year}&timezone=UTC`
@@ -373,9 +381,11 @@ export async function fetchStandings({
   myHeaders.append("x-rapidapi-key", token)
   myHeaders.append("x-rapidapi-host", "v3.football.api-sports.io")
 
+  // Standings shift as results come in: 5m base TTL, refreshed on demand via the tag.
   const requestOptions = {
     method: "GET",
     headers: myHeaders,
+    next: { revalidate: 300, tags: ["football-standings"] },
   }
 
   const url = `${FOOTBALL_API_SPORTS}/standings?league=${leagueId}&season=${year}`
