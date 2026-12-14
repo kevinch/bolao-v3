@@ -394,5 +394,105 @@
     "awaitingData": "Os dados dos jogos estarão disponíveis em breve.",
     "unavailable": "Não foi possível carregar os dados dos jogos agora. Tente novamente mais tarde.",
     "noUpcoming": "Nenhum próximo jogo para mostrar no momento."
+  },
+  "competitionLanding": {
+    "indexTitle": "Bolões por competição",
+    "indexSubtitle": "Escolha uma competição e crie um bolão grátis com os amigos — dê os palpites, convide o grupo e acompanhe a classificação ao vivo.",
+    "indexMetaTitle": "Bolões de futebol por competição",
+    "indexMetaDescription": "Crie um bolão grátis da Copa do Mundo, Brasileirão, Champions League, Premier League e mais. Dê palpites nos placares, convide os amigos e acompanhe a classificação ao vivo — sem dinheiro envolvido.",
+    "breadcrumbHome": "Início",
+    "breadcrumbIndex": "Competições",
+    "backToAll": "Ver todas as competições",
+    "howToTitle": "Como criar o seu bolão",
+    "step1Title": "Crie o bolão",
+    "step1Desc": "Comece um bolão grátis em poucos toques — sem download e sem pagamento.",
+    "step2Title": "Convide os amigos",
+    "step2Desc": "Compartilhe um link. Os amigos entram e dão os palpites antes de cada jogo começar.",
+    "step3Title": "Acompanhe a classificação",
+    "step3Desc": "Os pontos atualizam sozinhos conforme os jogos terminam. Veja quem lidera.",
+    "whyTitle": "Por que fazer o seu bolão aqui",
+    "benefitFreeTitle": "100% grátis",
+    "benefitFreeDesc": "Sem assinatura, sem custos escondidos e sem apostas com dinheiro — nunca.",
+    "benefitLiveTitle": "Pontuação automática ao vivo",
+    "benefitLiveDesc": "Jogos e resultados vêm de dados oficiais, então a classificação se atualiza sozinha.",
+    "benefitAnywhereTitle": "Funciona em qualquer aparelho",
+    "benefitAnywhereDesc": "Jogue em português ou inglês pelo navegador — nada para instalar.",
+    "ctaTitle": "Pronto para começar o seu bolão?",
+    "ctaButton": "Criar meu bolão grátis",
+    "ctaButtonAria": "Criar um bolão grátis",
+    "pages": {
+      "worldCup": {
+        "name": "Copa do Mundo",
+        "h1": "Bolão da Copa do Mundo",
+        "metaTitle": "Bolão da Copa do Mundo — grátis com os amigos",
+        "metaDescription": "Faça um bolão grátis da Copa do Mundo com os amigos. Dê palpites nos placares de cada jogo, convide o grupo com um link e acompanhe a classificação ao vivo. Sem dinheiro, 100% grátis.",
+        "intro": "O bolão da Copa do Mundo é o jeito clássico de viver o torneio: todo mundo dá palpite nos placares e o grupo disputa o direito de se gabar, da fase de grupos até a final.",
+        "highlight": "O Bolão.io cuida dos jogos e da pontuação automaticamente em cada rodada, então você foca nos palpites e nas zoeiras — não em planilhas.",
+        "howToName": "Como criar um bolão da Copa do Mundo no Bolão.io"
+      },
+      "brasileirao": {
+        "name": "Brasileirão",
+        "h1": "Bolão do Brasileirão",
+        "metaTitle": "Bolão do Brasileirão — grátis com os amigos",
+        "metaDescription": "Crie um bolão grátis do Brasileirão. Dê palpites em cada rodada da Série A, convide os amigos com um link e acompanhe a classificação ao vivo nas 38 rodadas. Sem dinheiro envolvido.",
+        "intro": "O Brasileirão são 38 rodadas e quase o ano inteiro — o cenário perfeito para um bolão de temporada, em que os resultados de cada fim de semana mexem na classificação.",
+        "highlight": "Adicione os amigos uma vez e pontue a temporada toda: o Bolão.io atualiza os pontos sozinho depois de cada rodada, até a briga pelo título.",
+        "howToName": "Como criar um bolão do Brasileirão no Bolão.io"
+      },
+      "championsLeague": {
+        "name": "Champions League",
+        "h1": "Bolão da Champions League",
+        "metaTitle": "Bolão da Champions League — grátis",
+        "metaDescription": "Faça um bolão grátis da Champions League com os amigos. Dê palpites nos placares da fase de liga até a final, convide o grupo e acompanhe a classificação ao vivo. 100% grátis.",
+        "intro": "As maiores noites do futebol europeu ficam ainda melhores com um bolão: dê palpite nos placares da fase de liga e do mata-mata e decida quem realmente entende de Champions.",
+        "highlight": "Das rodadas de meio de semana até a final, o Bolão.io acompanha cada resultado e mantém a classificação do grupo atualizada automaticamente.",
+        "howToName": "Como criar um bolão da Champions League no Bolão.io"
+      },
+      "premierLeague": {
+        "name": "Premier League",
+        "h1": "Bolão da Premier League",
+        "metaTitle": "Bolão da Premier League — grátis com os amigos",
+        "metaDescription": "Crie um bolão grátis da Premier League. Dê palpites em cada rodada, convide os amigos com um link e acompanhe a classificação ao vivo a temporada toda. Sem dinheiro, 100% grátis.",
+        "intro": "O calendário cheio da Premier League rende um ótimo bolão de temporada — 38 rodadas de palpites e uma classificação que nunca para de mudar.",
+        "highlight": "Configure uma vez e o Bolão.io faz o resto: os resultados entram sozinhos e a tabela atualiza depois de cada rodada.",
+        "howToName": "Como criar um bolão da Premier League no Bolão.io"
+      },
+      "libertadores": {
+        "name": "Copa Libertadores",
+        "h1": "Bolão da Libertadores",
+        "metaTitle": "Bolão da Libertadores — grátis",
+        "metaDescription": "Faça um bolão grátis da Copa Libertadores com os amigos. Dê palpites nos placares da fase de grupos até a final, convide o grupo e acompanhe a classificação ao vivo. 100% grátis.",
+        "intro": "A maior competição de clubes da América do Sul foi feita para o bolão — dê palpite nos placares pela fase de grupos e pelas noites de mata-mata até a final.",
+        "highlight": "O Bolão.io mantém os jogos e a classificação em dia em cada rodada, então o grupo discute os palpites em vez de correr atrás dos resultados.",
+        "howToName": "Como criar um bolão da Copa Libertadores no Bolão.io"
+      },
+      "copaAmerica": {
+        "name": "Copa América",
+        "h1": "Bolão da Copa América",
+        "metaTitle": "Bolão da Copa América — grátis com os amigos",
+        "metaDescription": "Crie um bolão grátis da Copa América. Dê palpites em cada jogo, convide os amigos com um link e acompanhe a classificação ao vivo da fase de grupos até a final. Sem dinheiro envolvido.",
+        "intro": "Um bolão da Copa América transforma cada jogo de seleções numa disputa entre amigos — dê os palpites e veja quem lê melhor o torneio sul-americano.",
+        "highlight": "Da fase de grupos à final, o Bolão.io pontua cada jogo automaticamente e mantém a sua classificação atualizada.",
+        "howToName": "Como criar um bolão da Copa América no Bolão.io"
+      },
+      "laLiga": {
+        "name": "La Liga",
+        "h1": "Bolão da La Liga",
+        "metaTitle": "Bolão da La Liga — grátis com os amigos",
+        "metaDescription": "Faça um bolão grátis da La Liga. Dê palpites em cada rodada, convide os amigos com um link e acompanhe a classificação ao vivo na temporada espanhola inteira. 100% grátis.",
+        "intro": "O Campeonato Espanhol é uma história de temporada inteira — um bolão da La Liga deixa o grupo dar palpite em cada rodada e disputar do primeiro fim de semana até a decisão do título.",
+        "highlight": "O Bolão.io atualiza resultados e classificação automaticamente depois de cada rodada, então manter o placar não dá trabalho nenhum.",
+        "howToName": "Como criar um bolão da La Liga no Bolão.io"
+      },
+      "copaDoBrasil": {
+        "name": "Copa do Brasil",
+        "h1": "Bolão da Copa do Brasil",
+        "metaTitle": "Bolão da Copa do Brasil — grátis",
+        "metaDescription": "Crie um bolão grátis da Copa do Brasil com os amigos. Dê palpites nos confrontos de ida e volta das primeiras fases até a final, convide o grupo e acompanhe a classificação ao vivo. 100% grátis.",
+        "intro": "Os confrontos de mata-mata da Copa do Brasil trazem o drama — um bolão deixa o grupo dar palpite em cada jogo e ver quem acerta as zebras.",
+        "highlight": "O Bolão.io acompanha cada fase automaticamente, mantendo os jogos e a classificação em dia até a final.",
+        "howToName": "Como criar um bolão da Copa do Brasil no Bolão.io"
+      }
+    }
   }
 }

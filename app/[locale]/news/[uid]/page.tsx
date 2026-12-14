@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import PageTitle from "@/app/components/pageTitle"
 import JsonLd from "@/app/components/jsonLd"
 import { formatDateNews } from "@/app/lib/utils"
-import { SITE_URL, SITE_NAME } from "@/app/lib/siteConfig"
+import { SITE_URL, SITE_NAME, getBreadcrumbJsonLd } from "@/app/lib/siteConfig"
 
 type Props = {
   params: Promise<{ uid: string }>
@@ -95,9 +95,18 @@ async function NewsPost(props: Props) {
     publisher: { "@id": `${SITE_URL}/#organization` },
   }
 
+  // News is authored in English and canonicalized to /en (see generateMetadata),
+  // so the breadcrumb trail uses the English URLs to match.
+  const breadcrumbJsonLd = getBreadcrumbJsonLd("en", [
+    { name: SITE_NAME, path: "" },
+    { name: t("title"), path: "/news" },
+    { name: title, path: `/news/${uid}` },
+  ])
+
   return (
     <article className="max-w-2xl mx-auto" lang="en">
       <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
 
       <PageTitle center={true}>
         <h1>{title}</h1>

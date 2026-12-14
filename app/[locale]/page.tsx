@@ -35,6 +35,24 @@ function getWebApplicationJsonLd(description: string) {
   }
 }
 
+type HomeTranslator = Awaited<ReturnType<typeof getTranslations<"home">>>
+
+// "How to create a bolão" as HowTo structured data, mirroring the on-page
+// three-step section so assistants and search can lift it as step-by-step.
+function getHowToJsonLd(t: HomeTranslator) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: t("howItWorks"),
+    step: (["step1", "step2", "step3"] as const).map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: t(`${step}Title`),
+      text: t(`${step}Desc`),
+    })),
+  }
+}
+
 async function Home() {
   const user = await currentUser()
   const t = await getTranslations("home")
@@ -66,10 +84,12 @@ async function Home() {
   const webApplicationJsonLd = getWebApplicationJsonLd(
     getSiteDescription(locale)
   )
+  const howToJsonLd = getHowToJsonLd(t)
 
   return (
     <div className="max-w-4xl mx-auto px-4">
       <JsonLd data={webApplicationJsonLd} />
+      <JsonLd data={howToJsonLd} />
       <InviteRedirector />
 
       {/* Hero Section */}
