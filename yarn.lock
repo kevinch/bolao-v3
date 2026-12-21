@@ -1695,6 +1695,23 @@
     "@radix-ui/react-use-layout-effect" "1.1.6"
     "@radix-ui/utils" "0.0.5"
 
+"@radix-ui/react-roving-focus@1.2.6":
+  version "1.2.6"
+  resolved "https://registry.yarnpkg.com/@radix-ui/react-roving-focus/-/react-roving-focus-1.2.6.tgz#5fd090de244aed4a3f6292253aa2d05e2d26cac4"
+  integrity sha512-Prt9aTGsmgtTnpx/K2i2kzjNIrn7S4FQJi/TqHkG9s8xxNXFEAKTH3tNkcK2zoww1avePFAYmKT8c9oukwhLlg==
+  dependencies:
+    "@radix-ui/react-collection" "1.2.4"
+    "@radix-ui/react-compose-refs" "1.1.7"
+    "@radix-ui/react-context" "1.3.2"
+    "@radix-ui/react-direction" "1.2.2"
+    "@radix-ui/react-id" "1.1.7"
+    "@radix-ui/react-primitive" "2.2.4"
+    "@radix-ui/react-use-callback-ref" "1.1.7"
+    "@radix-ui/react-use-controllable-state" "1.3.4"
+    "@radix-ui/react-use-is-hydrated" "0.1.5"
+    "@radix-ui/react-use-layout-effect" "1.1.6"
+    "@radix-ui/utils" "0.0.6"
+
 "@radix-ui/react-select@2.5.1":
   version "2.5.1"
   resolved "https://registry.yarnpkg.com/@radix-ui/react-select/-/react-select-2.5.1.tgz#e1220ef53f995ce679641f0c05d6e81b5ebb6c80"
@@ -1750,19 +1767,19 @@
     "@radix-ui/react-compose-refs" "1.1.7"
     "@radix-ui/utils" "0.0.6"
 
-"@radix-ui/react-tabs@1.2.4":
-  version "1.2.4"
-  resolved "https://registry.yarnpkg.com/@radix-ui/react-tabs/-/react-tabs-1.2.4.tgz#480e1d528c1dee8f3fcdc23853a9709451e7967a"
-  integrity sha512-1L51LJC48PLr4B31EUrdAIW0DeR1zsCujrpLzgJFai2OePAd+kflwiHgLB+2f71By87Y7B67BxK6ImFv3C/VkA==
+"@radix-ui/react-tabs@1.2.6":
+  version "1.2.6"
+  resolved "https://registry.yarnpkg.com/@radix-ui/react-tabs/-/react-tabs-1.2.6.tgz#4c3d4f9531dd462c6cd07bd14721c618fe5bdd4b"
+  integrity sha512-1PpxGhM5tZ6dJqG658CvoYdNOq+wv3FGG7H3s+n/sFbYomfx+0roytuVkRhAosR6FLtp6nUXtc7VzF+Ur0LadA==
   dependencies:
     "@radix-ui/react-context" "1.3.2"
     "@radix-ui/react-direction" "1.2.2"
-    "@radix-ui/react-id" "1.1.6"
-    "@radix-ui/react-presence" "1.1.13"
-    "@radix-ui/react-primitive" "2.2.3"
-    "@radix-ui/react-roving-focus" "1.2.4"
-    "@radix-ui/react-use-controllable-state" "1.3.3"
-    "@radix-ui/utils" "0.0.5"
+    "@radix-ui/react-id" "1.1.7"
+    "@radix-ui/react-presence" "1.1.15"
+    "@radix-ui/react-primitive" "2.2.4"
+    "@radix-ui/react-roving-focus" "1.2.6"
+    "@radix-ui/react-use-controllable-state" "1.3.4"
+    "@radix-ui/utils" "0.0.6"
 
 "@radix-ui/react-toast@1.3.6":
   version "1.3.6"
