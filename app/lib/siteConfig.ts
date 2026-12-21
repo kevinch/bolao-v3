@@ -29,3 +29,24 @@ export function getLocalizedAlternates(locale: string, path: string) {
     ),
   }
 }
+
+/**
+ * schema.org BreadcrumbList JSON-LD for a page's position in the site. `items`
+ * are ordered root-first; each `path` is the unprefixed route (e.g. "/news"),
+ * resolved to an absolute, locale-prefixed URL.
+ */
+export function getBreadcrumbJsonLd(
+  locale: string,
+  items: { name: string; path: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}/${locale}${item.path}`,
+    })),
+  }
+}

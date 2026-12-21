@@ -23,3 +23,17 @@
 - [About](https://bolao.io/about): the story behind the project and soccer coverage
 - [FAQ](https://bolao.io/faq): common questions about creating and playing a free bolão
 - [News](https://bolao.io/news): product updates and announcements
+- [Competitions](https://bolao.io/en/competitions): start a free bolão for a specific competition
+
+## Competitions
+
+Create a free prediction pool for any of these competitions (one page each, with steps and a sign-up link):
+
+- [World Cup](https://bolao.io/en/competitions/world-cup)
+- [Brasileirão](https://bolao.io/en/competitions/brasileirao)
+- [Champions League](https://bolao.io/en/competitions/champions-league)
+- [Premier League](https://bolao.io/en/competitions/premier-league)
+- [Copa Libertadores](https://bolao.io/en/competitions/libertadores)
+- [Copa América](https://bolao.io/en/competitions/copa-america)
+- [La Liga](https://bolao.io/en/competitions/la-liga)
+- [Copa do Brasil](https://bolao.io/en/competitions/copa-do-brasil)
