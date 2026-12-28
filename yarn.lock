@@ -6403,10 +6403,10 @@ reselect@5.2.0, reselect@^5.1.0:
   resolved "https://registry.yarnpkg.com/reselect/-/reselect-5.2.0.tgz#f380ef7664332d26ea06c1cba04bdbbdcaa955f1"
   integrity sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==
 
-resend@^6.49.0:
-  version "6.49.0"
-  resolved "https://registry.yarnpkg.com/resend/-/resend-6.49.0.tgz#2b411180cc936073b15efaf9ba70d3a2385f3da1"
-  integrity sha512-z5h4ZhSzU/4g5wAW1JJ9PdKvIHCkeTGuwWfHx3fHH6dLvUiMFIwA1kl4TjfdBZwxV9ltQdcuWp+BaZCIwYCDdg==
+resend@^6.51.2:
+  version "6.51.2"
+  resolved "https://registry.yarnpkg.com/resend/-/resend-6.51.2.tgz#4323fb029d7d187a13871d9590988fae043d9ceb"
+  integrity sha512-SG+QU7OrPSetQ+4IdL37cfn9wKC9XZeZvudV7cAcBopzZEvG1d/1lOigvcTyPuRROY4o7fqrXssi778D1+eu/w==
   dependencies:
     postal-mime "2.7.6"
     standardwebhooks "1.1.1"
